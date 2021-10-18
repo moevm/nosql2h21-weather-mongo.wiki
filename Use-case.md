@@ -18,3 +18,6 @@
 7. Пользователь кликает по кнопке "Подробный прогноз", переходит на главную страницу, где на левой панели отображено подробное описание погоды места, которое пользователь отметил на карте(по умолчанию – Лондон).
 
 ![Макет](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/layout.png)
+
+Посмотреть макет в действии можно по ссылке: https://www.youtube.com/watch?v=ngIDHqTIjQs
+Посмотреть макет в Figma можно по ссылке: https://www.figma.com/file/KnHqk0GkxPT4ErlKaumYrb/Untitled?node-id=0%3A1
