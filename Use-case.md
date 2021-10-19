@@ -21,7 +21,7 @@
 
 Альтернативный сценарий:
 * Пользователь выбирает дату, за которую нет погодных наблюдений, показывается предупреждение "За dd.mm.year выбранных погодных наблюдений нет."
-![Макет](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/layout.png)
+![Макет](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/layout_weather-app.png)
 
 Посмотреть макет в действии можно по ссылке: https://www.youtube.com/watch?v=r_Rn_2muwBE
 
