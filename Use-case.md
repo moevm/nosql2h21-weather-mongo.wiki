@@ -23,6 +23,6 @@
 * Пользователь выбирает дату, за которую нет погодных наблюдений, показывается предупреждение "За dd.mm.year выбранных погодных наблюдений нет."
 ![Макет](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/layout.png)
 
-Посмотреть макет в действии можно по ссылке: https://www.youtube.com/watch?v=ngIDHqTIjQs
+Посмотреть макет в действии можно по ссылке: https://www.youtube.com/watch?v=r_Rn_2muwBE
 
 Посмотреть макет в Figma можно по ссылке: https://www.figma.com/file/IaVmW21apQqa3lrhUX21Cr/Untitled?node-id=2%3A187
