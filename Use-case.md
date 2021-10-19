@@ -25,4 +25,4 @@
 
 Посмотреть макет в действии можно по ссылке: https://www.youtube.com/watch?v=ngIDHqTIjQs
 
-Посмотреть макет в Figma можно по ссылке: https://www.figma.com/file/KnHqk0GkxPT4ErlKaumYrb/Untitled?node-id=0%3A1
+Посмотреть макет в Figma можно по ссылке: https://www.figma.com/file/IaVmW21apQqa3lrhUX21Cr/Untitled?node-id=2%3A187
