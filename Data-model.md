@@ -235,7 +235,6 @@ id * ((2020 - 1862) * 12 * 365 + 32) +
 **Фактический объем информации будет равен** 
 
 ```
-```
 ((2020 - 1862) * (regions.id + geo_region_id + year) + 
 (2020 - 1884) * (tasmax + tasmin + tas) + (2020 - 1862) * rainfall + (2020 - 1929) * sun + 
 (2020 - 1969) * sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying +
@@ -249,6 +248,7 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying) +
 
 ((2020 - 1862) * 12 * 365 + 32) * (region_day_id + geo_region_id + data) + (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall) * N = 12 074 336 * N
+```
 
 Избыточность модели данных: 12 074 336 * N / 4 426 248 * N = 2,727894144
 
