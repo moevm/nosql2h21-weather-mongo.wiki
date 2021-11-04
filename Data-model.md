@@ -2,7 +2,7 @@
 ## SQL:
 ## MongoDB:
 {
-_id: \< ObjectId \> <br/>    
+_id: \<ObjectId\> <br/>    
 region: number <br/>
 year: number <br/>
 month?: number <br/>
