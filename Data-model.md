@@ -1,7 +1,8 @@
 # Схема бд
 ## SQL:
 ## MongoDB:
-{    
+{
+_id: <ObjectId>    
 region: number <br/>
 year: number <br/>
 month?: number <br/>
