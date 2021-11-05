@@ -155,74 +155,66 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 **Фактический объем информации будет равен** 
 ```
 (
-(2020 - 1862) * (_id + region + year) + 
+(2020 - 1862) * (__id + region + year) + 
 (2020 - 1884) * (tasmax + tasmin + tas) + (2020 - 1862) * rainfall + (2020 - 1929) * sun + 
 (2020 - 1969) * sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying +
 
 12 * 
 (
-(2020 - 1862) * (_id + region + month) + 
+(2020 - 1862) * (__id + region + month) + 
 (2020 - 1884) * (tasmax + tasmin + tas) + (2020 - 1862) * rainfall + (2020 - 1929) * sun + (2020 - 1969) *
 sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying
 ) +
 
 4 * 
 (
-(2020 - 1862) * (_id + region + season) + 
+(2020 - 1862) * (__id + region + season) + 
 (2020 - 1884) * (tasmax + tasmin + tas) + (2020 - 1862) * rainfall + (2020 - 1929) * sun + (2020 - 1969) *
 sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying
 ) +
 
-(_id + region + day) * ((2020 - 1862) * 12 * 365 + 32) + 
+(__id + region + day) * ((2020 - 1862) * 12 * 365 + 32) + 
 (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall
 ) 
-* 16 = (10946 + 146520 + 48840 + 32947992) * 16 = 33154298 * 16 = 530.468.768 B 
+* 16 = (11104 + 133248 + 44416 + 18204176) * 16 = 18392944 * 16 = 294.287.104 B 
 ```
-Фактический объем в mongoDB = 530.468.768 B 
+Фактический объем в mongoDB = 294.287.104 B
 
-Избыточность модели данных: 530.468.768 / 70.819.968 = 7,490384181
+Избыточность модели данных: 294.287.104 / 70.819.968 = 4,155425543
 
 
 **Направление роста модели**
 * По годам
 
-    Climate_Observation_by_year = Y * (id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying)
-
-Где Y – количество годов 
+    Climate_Observation_year = Y * (_id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying), где Y – количество годов 
 
 * По месяцам
 
-    Climate_Observation_by_month = M * (id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying)
-
-Где M – количество месяцев
+    Climate_Observation_month = M * (_id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying), где M – количество месяцев
 
 * По сезонам 
 
-    Climate_Observation_by_season = S * (id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying)
-
-Где S – количество сезонов
+    Climate_Observation_season = S * (_id + tasmax + tasmin + tas + rainfall + sun + sfcWind + psl + hurs + pv + groundfrost + snowLying), где S – количество сезонов
 
 * По дням
 
-    Climate_Observation_by_day = D * (tasmax + tasmin + rainfall)
-
-Где D – количество дней
+    Climate_Observation_day = D * (tasmax + tasmin + rainfall), где D – количество дней
 
 * По регионам
 
-    N * (Climate_Observation_by_year + Climate_Observation_by_month + Climate_Observation_by_season + Climate_Observation_by_day)
+    N * (Climate_Observation_year + Climate_Observation_month + Climate_Observation_season + Climate_Observation_day)
 
 Где 
 
 * N – количество регионов, 
 
-* Climate_Observation_by_year – климатические наблюдения за года,
+* Climate_Observation_year – климатические наблюдения за года,
 
-* Climate_Observation_by_month – климатические наблюдения за месяца,
+* Climate_Observation_month – климатические наблюдения за месяца,
 
-* Climate_Observation_by_season – климатические наблюдения за сезоны,
+* Climate_Observation_season – климатические наблюдения за сезоны,
 
-* Climate_Observation_by_day – климатические наблюдения за дни
+* Climate_Observation_day – климатические наблюдения за дни
 
 **SQL**
 
