@@ -1,5 +1,6 @@
 # Схема бд
 ## SQL:
+![Схема](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/schema_sql.jpg)
 ## MongoDB:
 {<br/> 
 _id: \<ObjectId\>    
@@ -319,5 +320,8 @@ select region, month, tasmax, tasmin, tas, rainfall, sun, sfcWind, psl, hurs, pv
 ```
 
 Из-за того, что в sql можно проиндексировать уникальные поля, запрос на извлечения данных за временной промежуток упирается только в извлечение данных с жесткого диска. Если нужно отфильтровать данные по определенным значениям, то запрос будет работать O(n), где n длинна временного промежутка, потому что каждую запись нужно будет проверить на соответствие предикату.
+# Пример хранения данных
 ## MongoDB
-## Пример хранения данных в MongoDB
+![ПримерSQL](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/examples_mongo.jpg)
+## SQL
+![ПримерMongoDB](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/examples_sql.jpg)
