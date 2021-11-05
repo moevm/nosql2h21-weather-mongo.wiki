@@ -5,13 +5,13 @@
 {<br/> 
 _id: \<ObjectId\>    
 region: Integer <br/>
-year: Integer <br/>
+year?: Integer <br/>
 month?: Integer <br/>
 day?: Integer <br/>
 season?: Integer <br/>
-tasmax: Double <br/>
-tasmin: Double <br/>
-rainfall: Double <br/>
+tasmax?: Double <br/>
+tasmin?: Double <br/>
+rainfall?: Double <br/>
 tas?: Double <br/>
 sun?: Double <br/>
 sfcWind?: Double <br/>
@@ -75,6 +75,7 @@ snowLying?: Double <br/>
    * rainfall: Float – общее количество осадков за календарный год.
    * sfcWind: Float – средняя часовая скорость ветра на высоте 10 м над уровнем земли за год.
 ## MongoDB:
+Каждое погодное наблюдение представляет собой отдельный документ, в котором одно из полей {year | season | month | day} отвечает за период погодных наблюдений. У документа может быть любое подмножество полей из множества {tasmax, tasmin, tas, rainfall, sun, sfcWind,psl, hurs, pv, groundfrost, snowLying}, которое отвечает за конкретные погодные наблюдения.
 # Оценка объема информации:
 ### "Чистый" объем:
 1. Данные о регионах:
