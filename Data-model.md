@@ -318,3 +318,11 @@ select region, month, tasmax, tasmin, tas, rainfall, sun, sfcWind, psl, hurs, pv
 ![ПримерSQL](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/examples_mongo.jpg)
 ## SQL
 ![ПримерMongoDB](https://github.com/moevm/nosql2h21-weather-mongo/blob/main/images/examples_sql.jpg)
+
+# Вывод
+
+Если сравнивать mongoDB и SQL, то скорость поиска и извлечения данных будет примерно одинаковая (O(n)),
+Для нашего датасета было бы удобнее пользоваться mongoDB, потому что многие параметры погодных наблюдений 
+в датасете присутствуют не для всех периодов, соответственно SQL заполняет такие поля null, тратит на это память и 
+такие поля впоследствии придется дополнительно обрабатывать на бэкенде.
+Но в mongoDB невозможно точно настроить типы данных для полей коллекции, таким образом mongoDB занимает больше памяти(294 287 104 B против 104 232 544 B в SQL).
