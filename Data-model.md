@@ -191,17 +191,25 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 
 Фактический объем в mongoDB 294 287 104 B 
 
-Фактический объем в mongoDB в общем виде X * 64 + Y * 32
+Фактический объем в mongoDB в общем виде 
+```
+X * (__id + region + year/season/month/day + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + __id + region + year/season/month/day) = X * 64 + Y * 32
+```
+Где 
 
-Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
-Y – количество записей о tasmaх, tasmin, rainfall
+* X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+
+* Y – количество записей о tasmaх, tasmin, rainfall
 
 Избыточность модели данных:  294 287 104 / 70 819 968
 
 Избыточность модели данных в общем виде:  (X * 64 + Y * 32) / (X * 44 + Y * 12) = (X * 16 + Y * 8) / (X * 11 + Y * 3)
 
-Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
-Y – количество записей о tasmaх, tasmin, rainfall
+Где 
+
+* X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+
+* Y – количество записей о tasmaх, tasmin, rainfall
 
 **Направление роста модели**
 * По годам
@@ -268,16 +276,21 @@ Y – количество записей о tasmaх, tasmin, rainfall
 
 Фактический объем информации: 104 232 544 B
 
-Фактический объем информации в общем виде: X * 49 + Y * 16
+Фактический объем информации в общем виде: 
+``` 
+X * (id_region + year/season/month/day + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + id_region + year/season/month/day) = X * 49 + Y * 16
+```
 
-Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
-Y – количество записей о tasmaх, tasmin, rainfall
+Где 
+* X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+* Y – количество записей о tasmaх, tasmin, rainfall
 
 Избыточность модели данных: 104 232 544  / 70 819 968 B
 
 Избыточность модели данных в общем виде:  (X * 49 + Y * 16) / (X * 44 + Y * 12) 
-Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
-Y – количество записей о tasmaх, tasmin, rainfall
+Где 
+* X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+* Y – количество записей о tasmaх, tasmin, rainfall
 
 **Направление роста модели**
 * По годам
