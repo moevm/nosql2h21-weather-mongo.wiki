@@ -147,7 +147,14 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall
 ) *  N = 4 426 248 * N 
 ```
+
 Где N – количество регионов
+
+```
+(X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall)) *  N =
+(X * 44 + Y * 12) * N
+```
+
 
 **Mongo**
 
