@@ -188,7 +188,6 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 * 16 = (11104 + 133248 + 44416 + 18204176) * 16 = 18 392 944 * 16 = 294 287 104 B
 
 ```
-Где N – количество регионов
 
 Фактический объем в mongoDB 294 287 104 B 
 
@@ -196,6 +195,7 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 ```
 X * (__id + region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + __id + region + {year | season | month | day}) = X * 64 + Y * 32
 ```
+
 Где 
 
 * X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
@@ -289,6 +289,7 @@ X * (id_region + {year | season | month | day} + tasmax + tasmin + tas + psl + h
 Избыточность модели данных: 104 232 544 B  / 70 819 968 B = 1.4717959770893994
 
 Избыточность модели данных в общем виде:  (X * 49 + Y * 16) / (X * 44 + Y * 12) 
+
 Где 
 * X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
 * Y – количество записей о tasmaх, tasmin, rainfall
