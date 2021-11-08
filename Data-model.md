@@ -153,8 +153,9 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall) =
 X * 44 + Y * 12
 ```
-Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
-Y – количество записей о tasmaх, tasmin, rainfall
+Где 
+* X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+* Y – количество записей о tasmaх, tasmin, rainfall
 
 **Mongo**
 
