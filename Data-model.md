@@ -194,7 +194,7 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 
 Фактический объем в mongoDB в общем виде 
 ```
-X * (__id + region + year/season/month/day + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + __id + region + year/season/month/day) = X * 64 + Y * 32
+X * (__id + region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + __id + region + {year | season | month | day}) = X * 64 + Y * 32
 ```
 Где 
 
@@ -202,7 +202,7 @@ X * (__id + region + year/season/month/day + tasmax + tasmin + tas + psl + hurs 
 
 * Y – количество записей о tasmaх, tasmin, rainfall
 
-Избыточность модели данных:  294 287 104 / 70 819 968
+Избыточность модели данных:  294 287 104 B / 70 819 968 B = 4.1554255432592119
 
 Избыточность модели данных в общем виде:  (X * 64 + Y * 32) / (X * 44 + Y * 12) = (X * 16 + Y * 8) / (X * 11 + Y * 3)
 
@@ -279,14 +279,14 @@ X * (__id + region + year/season/month/day + tasmax + tasmin + tas + psl + hurs 
 
 Фактический объем информации в общем виде: 
 ``` 
-X * (id_region + year/season/month/day + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + id_region + year/season/month/day) = X * 49 + Y * 16
+X * (id_region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall + id_region + {year | season | month | day}) = X * 49 + Y * 16
 ```
 
 Где 
 * X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
 * Y – количество записей о tasmaх, tasmin, rainfall
 
-Избыточность модели данных: 104 232 544  / 70 819 968 B
+Избыточность модели данных: 104 232 544 B  / 70 819 968 B = 1.4717959770893994
 
 Избыточность модели данных в общем виде:  (X * 49 + Y * 16) / (X * 44 + Y * 12) 
 Где 
