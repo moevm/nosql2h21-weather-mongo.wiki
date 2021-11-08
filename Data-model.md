@@ -132,7 +132,7 @@ snowLying?: Double <br/>
     ```
 **"Чистый" объем:**
 
-Тогда "чистый" объем информации будет равен 
+Тогда "чистый" объем информации, посчитанный на реальных данных, будет равен 
 ```
 (
 (2020 - 1884) * (tasmax + tasmin + tas) + (2020 - 1862) * rainfall + (2020 - 1929) * sun + 
@@ -145,22 +145,22 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snowLying) +
 
 (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall
-) *  N = 4 426 248 * N 
+) *  16 = 4 426 248 * 16 = 70 819 968 B
 ```
 
-Где N – количество регионов
-
+Тогда "чистый" объем информации, посчитанный в общем виде
 ```
-(X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall)) *  N =
-(X * 44 + Y * 12) * N
+X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + Y * (tasmax + tasmin + rainfall) =
+X * 44 + Y * 12
 ```
-
+Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+Y – количество записей о tasmaх, tasmin, rainfall
 
 **Mongo**
 
 **MongoDB (фактический объем):**
 
-**Фактический объем информации будет равен** 
+**Фактический объем информации, посчитанный на реальный данных, будет равен** 
 ```
 (
 (2020 - 1862) * (__id + region + year) + 
@@ -184,15 +184,24 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 (__id + region + day) * ((2020 - 1862) * 12 * 365 + 32) + 
 (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall
 ) 
-* N = (11104 + 133248 + 44416 + 18204176) * N = 18 392 944 * N
+* N(=16) = (11104 + 133248 + 44416 + 18204176) * 16 = 18 392 944 * 16 = 294 287 104 B
 
 ```
 Где N – количество регионов
 
-Фактический объем в mongoDB 18 392 944 * 16 = 294 287 104 B 
+Фактический объем в mongoDB 294 287 104 B 
 
-Избыточность модели данных:  18 392 944 * N / 4 426 248 * N  
+Фактический объем в mongoDB в общем виде X * 64 + Y * 32
 
+Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+Y – количество записей о tasmaх, tasmin, rainfall
+
+Избыточность модели данных:  294 287 104 / 70 819 968
+
+Избыточность модели данных в общем виде:  (X * 64 + Y * 32) / (X * 44 + Y * 12) = (X * 16 + Y * 8) / (X * 11 + Y * 3)
+
+Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+Y – количество записей о tasmaх, tasmin, rainfall
 
 **Направление роста модели**
 * По годам
@@ -253,13 +262,22 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 (((2020 - 1862) * 12 * 365 + 32) * (date + id_region) + ((2020 - 1960) * 12 * 365 + 16) * (tasmax + tasmin) + 
 ((2020 - 1891) * 12 * 365 + 32) * rainfall)
 
-) * N = (4446 + 53352 + 17784 + 6438952) * N =  6 514 534 * N
+) * N = (4446 + 53352 + 17784 + 6438952) * 16 =  104 232 544 B
 ```
 
 
-Фактический объем информации: 6 514 534 * 16 = 104 232 544 B
+Фактический объем информации: 104 232 544 B
 
-Избыточность модели данных: 6 514 534 * N / 4 426 248 * N  
+Фактический объем информации в общем виде: X * 49 + Y * 16
+
+Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+Y – количество записей о tasmaх, tasmin, rainfall
+
+Избыточность модели данных: 104 232 544  / 70 819 968 B
+
+Избыточность модели данных в общем виде:  (X * 49 + Y * 16) / (X * 44 + Y * 12) 
+Где X – количество записей о tasmaх, tasmin, tas, psl, hurs, pv, groundfrost, snowLying, sun, sfcWind, rainfall
+Y – количество записей о tasmaх, tasmin, rainfall
 
 **Направление роста модели**
 * По годам
