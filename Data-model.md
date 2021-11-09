@@ -150,7 +150,9 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 
 Тогда "чистый" объем информации, посчитанный в общем виде
 ```
-X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 21.5 * X * (tasmax + tasmin + rainfall) = X * (22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) = 302 * X
+X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 
+21.5 * X * (tasmax + tasmin + rainfall) 
+= X * (22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) = 302 * X
 ```
 Где 
 * X – количество записей.
@@ -191,8 +193,10 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 
 Фактический объем в mongoDB в общем виде 
 ```
-X * (__id + region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 21.5 * X * (__id + region + {year | season | month | day} + tasmax + tasmin + rainfall) = 
-X * (22.5 * _id + 22.5 * region + 22.5 * {year | season | month | day} + 22.5 * tasmax + 22.5 * tasmin + 22.5 * rainfall + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind) = 1054 * X
+X * (__id + region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 
+21.5 * X * (__id + region + {year | season | month | day} + tasmax + tasmin + rainfall) = 
+X * (22.5 * _id + 22.5 * region + 22.5 * {year | season | month | day} + 22.5 * tasmax + 22.5 * tasmin + 22.5 * rainfall + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind) 
+= 1054 * X
 ```
 
 Где 
@@ -270,8 +274,10 @@ X * (22.5 * _id + 22.5 * region + 22.5 * {year | season | month | day} + 22.5 * 
 
 Фактический объем информации в общем виде: 
 ``` 
-X * (id_region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 21.5 * (id_region + {year | season | month | day} + tasmax + tasmin + rainfall) = 
-X * (22.5 * id_region + 22.5 * {year | season | month | day} + 22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) = 414,5 * X
+X * (id_region + {year | season | month | day} + tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 
+21.5 * (id_region + {year | season | month | day} + tasmax + tasmin + rainfall) = 
+X * (22.5 * id_region + 22.5 * {year | season | month | day} + 22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) 
+= 414,5 * X
 ```
 Где 
 * X – количество записей.
