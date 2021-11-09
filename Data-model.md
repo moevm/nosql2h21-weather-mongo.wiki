@@ -152,7 +152,8 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 ```
 X * (tasmax + tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + rainfall) + 
 21.5 * X * (tasmax + tasmin + rainfall) 
-= X * (22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) = 302 * X
+= X * (22.5 * tasmax + 22.5 * tasmin + tas + psl + hurs + pv + groundfrost + snowLying + sun + sfcWind + 22.5 * rainfall) 
+= 302 * X
 ```
 Где 
 * X – количество записей.
@@ -186,7 +187,6 @@ sfcWind + (2020 - 1961) * (psl + hurs + pv + groundfrost) + (2020 - 1971) * snow
 (12 * 365 * (2020 - 1960) + 16) * (tasmax + tasmin) + (12 * 365 * (2020 - 1891) + 32) * rainfall
 ) 
 * 16 = (11104 + 133248 + 44416 + 18204176) * 16 = 18 392 944 * 16 = 294 287 104 B
-
 ```
 
 Фактический объем в mongoDB 294 287 104 B 
